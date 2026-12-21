@@ -202,6 +202,51 @@
 			"email": "Email me",
 			"back": "Back to top",
 			"footer": "Designed with care. Built with intention."
+		},
+		"story": {
+			"services": {
+				"android-app": {
+					"heading": "Android apps",
+					"description": "I build native Kotlin apps that let people search, retrieve and save data through your API.",
+					"experience": "At Vueling I build Android apps and have worked on cross-platform apps with Xamarin."
+				},
+				"backend": {
+					"heading": "APIs and services",
+					"description": "I design REST APIs that validate requests, apply your business rules and return the data each app needs.",
+					"experience": "Since 2022 I’ve built and maintained APIs at Vueling with .NET Core and .NET Framework."
+				},
+				"web-app": {
+					"heading": "Web development",
+					"description": "I build responsive interfaces, integrate your API and make your website available in multiple languages.",
+					"experience": "At tradEAsy I built React interfaces and Node.js services with TypeScript from 2020 to 2022."
+				}
+			},
+			"home": "Home",
+			"intro": "I build Android apps, APIs and web interfaces. Here’s how I connect all three.",
+			"headline": "From mobile\nto the web.",
+			"explore": "Explore services",
+			"cv": "Download CV",
+			"project": "View project",
+			"decisions": "Technical decisions",
+			"previous": "Previous",
+			"next": "Next",
+			"theme": "Dark mode",
+			"motion": "Reduce motion",
+			"contact": "Let’s talk.",
+			"invite": "Have an idea for an app, an API or a website? Tell me what you want to build and where you are in the process.",
+			"email": "Your email",
+			"message": "Message",
+			"draft": "Draft email",
+			"note": "Opens a draft in your email app.",
+			"library": "My library",
+			"search": "Find a book",
+			"reading": "Reading",
+			"collection": "My collection",
+			"results": "Results",
+			"saved": "Saved",
+			"catalog": "Catalog",
+			"request": "HTTP request",
+			"available": "Available"
 		}
 	}
 }

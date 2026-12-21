@@ -202,6 +202,51 @@
 			"email": "Escriu-me",
 			"back": "Tornar a dalt",
 			"footer": "Dissenyat amb cura. Creat amb intenció."
+		},
+		"story": {
+			"services": {
+				"android-app": {
+					"heading": "Aplicacions Android",
+					"description": "Creo aplicacions natives en Kotlin i les connecto amb la teva API per cercar, consultar i desar dades des del mòbil.",
+					"experience": "A Vueling desenvolupo aplicacions Android i he treballat amb Xamarin en aplicacions multiplataforma."
+				},
+				"backend": {
+					"heading": "APIs i serveis",
+					"description": "Dissenyo APIs REST que validen les peticions, apliquen les regles del negoci i retornen les dades que necessita cada aplicació.",
+					"experience": "Des del 2022 desenvolupo i mantinc APIs a Vueling amb .NET Core i .NET Framework."
+				},
+				"web-app": {
+					"heading": "Desenvolupament web",
+					"description": "Creo interfícies per a mòbil i escriptori. Integro la teva API i preparo el web per oferir contingut en diversos idiomes.",
+					"experience": "Del 2020 al 2022 vaig desenvolupar interfícies amb React i serveis amb Node.js i TypeScript a tradEAsy."
+				}
+			},
+			"home": "Inici",
+			"intro": "Desenvolupo aplicacions Android, APIs i interfícies web. Així connecto les tres parts d’un producte.",
+			"headline": "Del mòbil\nal web.",
+			"explore": "Veure serveis",
+			"cv": "Descarrega el CV",
+			"project": "Veure projecte",
+			"decisions": "Decisions tècniques",
+			"previous": "Anterior",
+			"next": "Següent",
+			"theme": "Mode fosc",
+			"motion": "Redueix el moviment",
+			"contact": "Parlem.",
+			"invite": "Tens una idea per a una app, una API o un web? Explica’m què vols construir i en quin punt et trobes.",
+			"email": "El teu correu",
+			"message": "Missatge",
+			"draft": "Prepara el correu",
+			"note": "S’obrirà un esborrany a la teva aplicació de correu.",
+			"library": "La meva biblioteca",
+			"search": "Cerca un llibre",
+			"reading": "En lectura",
+			"collection": "La meva col·lecció",
+			"results": "Resultats",
+			"saved": "Desat",
+			"catalog": "Catàleg",
+			"request": "Petició HTTP",
+			"available": "Disponible"
 		}
 	}
 }

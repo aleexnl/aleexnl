@@ -84,20 +84,16 @@ for (const { code, path, messages } of locales) {
 	});
 }
 
-test("language links switch locale and identify the current language", async ({
+test("language selector changes the route and document language", async ({
 	page,
 }) => {
 	await page.goto("/");
-	for (const { code, messages } of locales.slice(1)) {
-		await page.locator(`.locale-nav a[hreflang="${code}"]`).click();
+	for (const { code, messages } of [locales[1], locales[2], locales[0]]) {
+		await page.getByRole("combobox").selectOption(code);
 		await expect(page.locator("html")).toHaveAttribute("lang", code);
 		await expect(page).toHaveTitle(messages.meta.title);
-		await expect(
-			page.locator(`.locale-nav a[hreflang="${code}"]`),
-		).toHaveAttribute("aria-current", "true");
+		await expect(page.getByRole("combobox")).toHaveValue(code);
 	}
-	await page.locator('.locale-nav a[hreflang="en"]').click();
-	await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
 test("skip link transfers keyboard focus to the main landmark", async ({
@@ -110,34 +106,74 @@ test("skip link transfers keyboard focus to the main landmark", async ({
 	await expect(page.locator("main#main-content")).toBeFocused();
 });
 
-test("mobile navigation supports keyboard Escape and closes after an anchor", async ({
+test("mobile navigation exposes all destinations and supports keyboard navigation", async ({
 	page,
 }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto("/");
-	const toggle = page.locator(".menu-toggle");
-	const navigation = page.locator(".primary-nav");
-	await expect(toggle).toHaveAttribute("aria-expanded", "false");
-	await expect(navigation).toBeHidden();
-	await toggle.click();
-	await expect(toggle).toHaveAttribute("aria-expanded", "true");
-	await expect(navigation).toBeVisible();
-	await expect(navigation.locator('a[href="#work"]')).toBeFocused();
-	await page.keyboard.press("Escape");
-	await expect(toggle).toHaveAttribute("aria-expanded", "false");
-	await expect(toggle).toBeFocused();
-	await toggle.click();
-	await navigation.locator('a[href="#experience"]').click();
-	await expect(toggle).toHaveAttribute("aria-expanded", "false");
+	const nav = page.locator(".primary-nav");
+	await expect(nav.getByRole("link")).toHaveCount(6);
+	for (const link of await nav.getByRole("link").all())
+		await expect(link).toBeInViewport({ ratio: 1 });
+	await page.keyboard.press("Tab");
+	await page.keyboard.press("Tab");
+	await page.keyboard.press("Tab");
+	await expect(nav.getByRole("link").first()).toBeFocused();
+	await page.keyboard.press("Enter");
+	await expect(page.locator("#android-app")).toBeFocused();
+	await nav.locator('a[href="#experience"]').click();
 	await expect(page).toHaveURL(/#experience$/);
 	const top = await page
-		.locator("#experience")
-		.evaluate((element) => element.getBoundingClientRect().top);
-	const headerBottom = await page
-		.locator(".site-header")
-		.evaluate((element) => element.getBoundingClientRect().bottom);
-	expect(top).toBeGreaterThanOrEqual(headerBottom);
+		.locator("#experience h2")
+		.evaluate((el) => el.getBoundingClientRect().top);
+	const bottom = await page
+		.locator("header")
+		.evaluate((el) => el.getBoundingClientRect().bottom);
+	expect(top).toBeGreaterThanOrEqual(bottom);
+});
+
+test("theme and motion settings persist and contact replaces the device", async ({
+	page,
+}) => {
+	await page.emulateMedia({
+		colorScheme: "light",
+		reducedMotion: "no-preference",
+	});
+	await page.goto("/es");
+	await page.getByRole("button", { name: es.portfolio.story.theme }).click();
+	await page.getByRole("button", { name: es.portfolio.story.motion }).click();
+	await page.reload();
+	await expect(page.locator("html")).toHaveClass(/dark/);
+	await expect(page.locator("html")).toHaveClass(/still/);
+	await page.locator('nav a[href="#contact"]').click();
+	await expect(page.locator("#web")).toBeHidden();
+	await expect(
+		page.getByRole("textbox", { name: es.portfolio.story.email }),
+	).toBeInViewport();
+	await expect(page.locator("form")).toHaveCount(1);
+	await expect(page.locator("form input")).toHaveAttribute("required", "");
+});
+
+test("laptop keeps its perspective between web and projects", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1280, height: 800 });
+	await page.goto("/es");
+	await page.waitForSelector("body.js");
+	const height = async (id: string) => {
+		await page
+			.locator(id)
+			.evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+		await expect(page.locator("#web")).toBeVisible();
+		await expect(page.locator("footer > span")).toContainText(
+			id === "#web-app" ? "Web" : "Android Visual Autoclicker",
+		);
+		return page
+			.locator(".base")
+			.evaluate((el) => el.getBoundingClientRect().height);
+	};
+	expect(await height("#web-app")).toBeCloseTo(await height("#project-adb"), 1);
 });
 
 test("all locales fit narrow phones, tablets and desktop in dark mode", async ({

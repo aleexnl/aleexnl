@@ -2,22 +2,15 @@ import "../globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "../../i18n/routing";
 
-const manrope = Manrope({
-	subsets: ["latin"],
-	display: "swap",
-	variable: "--font-manrope",
-});
-
 export const viewport: Viewport = {
 	themeColor: [
-		{ media: "(prefers-color-scheme: light)", color: "#f5f6f8" },
-		{ media: "(prefers-color-scheme: dark)", color: "#13171c" },
+		{ media: "(prefers-color-scheme: light)", color: "#e8ebf1" },
+		{ media: "(prefers-color-scheme: dark)", color: "#202732" },
 	],
 	width: "device-width",
 	initialScale: 1,
@@ -115,7 +108,7 @@ export default async function LocaleLayout({
 	const tNav = await getTranslations({ locale, namespace: "nav" });
 
 	return (
-		<html lang={locale} className={manrope.variable}>
+		<html lang={locale}>
 			<body>
 				<a href="#main-content" className="skip-link">
 					{tNav("skipToContent")}
