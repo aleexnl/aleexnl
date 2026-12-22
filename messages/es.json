@@ -202,6 +202,51 @@
 			"email": "Escríbeme",
 			"back": "Volver arriba",
 			"footer": "Diseñado con cuidado. Creado con intención."
+		},
+		"story": {
+			"services": {
+				"android-app": {
+					"heading": "Apps Android",
+					"description": "Creo apps nativas en Kotlin y las conecto con tu API para que tus usuarios puedan buscar, consultar y guardar datos desde el móvil.",
+					"experience": "En Vueling desarrollo apps Android y he trabajado con Xamarin en aplicaciones multiplataforma."
+				},
+				"backend": {
+					"heading": "APIs y servicios",
+					"description": "Diseño APIs REST que validan las peticiones, aplican las reglas de tu negocio y devuelven a cada aplicación los datos que necesita.",
+					"experience": "Desde 2022 desarrollo y mantengo APIs en Vueling con .NET Core y .NET Framework."
+				},
+				"web-app": {
+					"heading": "Desarrollo web",
+					"description": "Creo interfaces para móvil y escritorio. Integro tu API y preparo la web para ofrecer el contenido en varios idiomas.",
+					"experience": "Entre 2020 y 2022 desarrollé interfaces con React y servicios con Node.js y TypeScript en tradEAsy."
+				}
+			},
+			"home": "Inicio",
+			"intro": "Desarrollo aplicaciones Android, APIs e interfaces web. Así conecto las tres partes de un producto.",
+			"headline": "Del móvil\na la web.",
+			"explore": "Ver servicios",
+			"cv": "Descargar CV",
+			"project": "Ver proyecto",
+			"decisions": "Decisiones técnicas",
+			"previous": "Anterior",
+			"next": "Siguiente",
+			"theme": "Modo oscuro",
+			"motion": "Reducir movimiento",
+			"contact": "Hablemos.",
+			"invite": "¿Tienes una idea para una app, una API o una web? Cuéntame qué quieres construir y en qué punto estás.",
+			"email": "Tu correo",
+			"message": "Mensaje",
+			"draft": "Preparar correo",
+			"note": "Se abrirá un borrador en tu aplicación de correo.",
+			"library": "Mi biblioteca",
+			"search": "Buscar un libro",
+			"reading": "En lectura",
+			"collection": "Mi colección",
+			"results": "Resultados",
+			"saved": "Guardado",
+			"catalog": "Catálogo",
+			"request": "Solicitud HTTP",
+			"available": "Disponible"
 		}
 	}
 }
