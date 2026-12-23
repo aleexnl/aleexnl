@@ -127,7 +127,7 @@ p {
 	position: absolute;
 	transform-style: preserve-3d;
 }
-#phone,
+:is(#phone, .device-phone),
 .replica {
 	width: 295px;
 	height: 568px;
@@ -248,7 +248,7 @@ p {
 	background: #848fa3;
 	border-radius: 3px;
 }
-#chip {
+:is(#chip, .device-chip) {
 	position: absolute;
 	top: 171px;
 	right: -89px;
@@ -259,7 +259,7 @@ p {
 	font-weight: 600;
 	transform: translateZ(56px);
 }
-#chip i {
+:is(#chip, .device-chip) i {
 	background: var(--grad);
 	padding: 4px 9px;
 	border-radius: 10px;
@@ -348,7 +348,7 @@ p {
 		0 0 25px #45c6c8;
 	transform: translateX(-50%);
 }
-#pc {
+:is(#pc, .device-pc) {
 	width: 800px;
 	height: 490px;
 	top: 118px;
@@ -412,7 +412,7 @@ p {
 .panel .over {
 	margin-bottom: 14px;
 }
-#servers {
+:is(#servers, .device-servers) {
 	perspective: none;
 }
 @media (max-height: 500px) {
@@ -428,11 +428,11 @@ p {
 		font-size: 13px;
 	}
 }
-#bits {
+:is(#bits, .device-bits) {
 	perspective: 1600px;
 	pointer-events: none;
 }
-#assembly {
+:is(#assembly, .device-assembly) {
 	position: absolute;
 	width: 0;
 	height: 0;
@@ -524,16 +524,16 @@ header,
 footer {
 	z-index: 10;
 }
-#bits .unit i {
+:is(#bits, .device-bits) .unit i {
 	flex-shrink: 0;
 }
-#bits .unit {
+:is(#bits, .device-bits) .unit {
 	box-shadow:
 		inset 2px 3px 3px white,
 		0 6px 1px #b4bdce,
 		7px 15px 20px #97a4b9;
 }
-#lid .face:before {
+:is(#lid, .device-lid) .face:before {
 	content: "";
 	position: absolute;
 	inset: 16px;
@@ -541,10 +541,10 @@ footer {
 	background: var(--bg);
 	box-shadow: var(--in);
 }
-#lid .face {
+:is(#lid, .device-lid) .face {
 	overflow: hidden;
 }
-#call {
+:is(#call, .device-call) {
 	position: absolute;
 	bottom: 45px;
 	left: 50%;
@@ -823,20 +823,20 @@ details ul {
 	letter-spacing: -1px;
 	margin: 26px 0 16px;
 }
-#display .h2 {
+:is(#display, .device-display) .h2 {
 	font-size: 70px;
 	font-weight: 700;
 	letter-spacing: -3px;
 }
-#display p {
+:is(#display, .device-display) p {
 	color: var(--muted);
 }
-#display {
+:is(#display, .device-display) {
 	position: relative;
 	overflow: hidden;
 	text-align: center;
 }
-#display img {
+:is(#display, .device-display) img {
 	height: 100%;
 	width: 100%;
 	object-fit: contain;
@@ -856,7 +856,7 @@ details ul {
 	font-size: 27px;
 	color: var(--ink);
 }
-#call,
+:is(#call, .device-call),
 .wire small,
 .search,
 .row small,
@@ -878,14 +878,14 @@ details ul {
 .dark .piece .unit,
 .dark .plate,
 .dark .replica,
-.dark #phone {
+.dark :is(#phone, .device-phone) {
 	background: linear-gradient(140deg, #374352, #202733);
 	box-shadow:
 		inset 2px 2px 3px #4f5c6e,
 		inset -2px -3px 4px #111821,
 		5px 14px 24px #10141d;
 }
-.dark #phone {
+.dark :is(#phone, .device-phone) {
 	box-shadow:
 		inset 2px 3px 4px #526374,
 		5px 8px 0 #111824,
@@ -900,17 +900,17 @@ details ul {
 .dark .lens {
 	background: #090f16;
 }
-.dark #chip i {
+.dark :is(#chip, .device-chip) i {
 	color: #123;
 }
-#careerArt {
+:is(#careerArt, .device-careerArt) {
 	position: absolute;
 	inset: 0;
 	display: grid;
 	place-content: center;
 	gap: 42px;
 }
-#careerArt div {
+:is(#careerArt, .device-careerArt) div {
 	width: 460px;
 	display: flex;
 	gap: 30px;
@@ -922,11 +922,11 @@ details ul {
 	font-size: 30px;
 	font-weight: 650;
 }
-#careerArt span {
+:is(#careerArt, .device-careerArt) span {
 	color: var(--accent);
 	font-size: 24px;
 }
-#careerArt i {
+:is(#careerArt, .device-careerArt) i {
 	display: block;
 	width: 21px;
 	height: 21px;
@@ -974,71 +974,236 @@ form label {
 .js article:focus {
 	outline: none;
 }
+
+#primary-navigation,
+.language {
+	display: contents;
+}
+.setting,
+.language span,
+.menu-toggle {
+	display: none;
+}
 @media (max-width: 980px) {
-	header {
-		height: 100px;
-		flex-wrap: wrap;
-		gap: 0;
-		padding: 9px 4vw;
+	html {
+		--bar: 64px;
 	}
-	nav {
-		order: 3;
+	header {
+		height: var(--bar);
+		padding: 0 5vw;
+		gap: 12px;
+		border-bottom: 1px solid var(--line);
+	}
+	.brand {
+		font-size: 21px;
+	}
+
+	.tools {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0;
+		border-top: 1px solid var(--line);
+		margin-top: 12px;
+		padding-top: 10px;
+	}
+	.language,
+	.tools .icon {
+		display: flex;
+		align-items: center;
 		justify-content: space-between;
+		min-height: 50px;
 		width: 100%;
-		gap: 16px;
+		font-size: 15px;
+		box-shadow: none;
+		background: none;
+		border-radius: 10px;
+		padding: 0 6px;
+	}
+	.setting,
+	.language span {
+		display: inline;
+	}
+	.tools .icon[aria-pressed="true"] {
+		box-shadow: none;
+		color: var(--ink);
+	}
+	.tools .glyph {
+		display: none;
+	}
+	.tools .icon:after {
+		content: "";
+		width: 44px;
+		height: 26px;
+		border-radius: 20px;
+		background:
+			radial-gradient(circle at 13px 50%, white 9px, transparent 10px), #667387;
+		box-shadow: var(--in);
+	}
+	.tools .icon[aria-pressed="true"]:after {
+		background:
+			radial-gradient(circle at 31px 50%, white 9px, transparent 10px), #087c80;
+	}
+	.tools .icon:after,
+	.tools .icon[aria-pressed="true"]:after {
+		box-shadow: inset 1px 2px 3px #14273944;
+	}
+	.tools select {
+		height: 36px;
+		font-size: 14px;
+		box-shadow: var(--in);
+		padding: 0 10px;
+	}
+	.js .menu-toggle {
+		display: grid;
+		place-items: center;
+		order: 3;
+		width: 42px;
+		height: 42px;
+		border-radius: 50%;
+		box-shadow: var(--shadow);
+	}
+	.menu-toggle[aria-expanded="true"] {
+		box-shadow: var(--in);
+	}
+	.primary-nav {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 4px 12px;
+	}
+	.js #primary-navigation {
+		display: block;
+		position: absolute;
+		overscroll-behavior: contain;
+		inset: 100% 0 auto;
+		padding: 12px 5vw 20px;
+		background: var(--bg);
+		border-radius: 0 0 22px 22px;
+		box-shadow: 0 16px 24px #17263820;
+		max-height: calc(100dvh - var(--bar));
 		overflow: auto;
 	}
-	nav a {
-		font-size: 14px;
-		white-space: nowrap;
+	.js .menu-toggle[aria-expanded="false"] + #primary-navigation {
+		display: none;
 	}
-	article {
-		padding: 125px 6vw 85px;
-		display: block;
+	.primary-nav a {
+		min-height: 44px;
+		padding-inline: 6px;
+		font-size: 17px;
+		font-weight: 600;
+	}
+	@media (forced-colors: active) {
+		.tools .icon:after {
+			border: 2px solid ButtonText;
+		}
+		.tools .icon[aria-pressed="true"]:after {
+			content: "✓";
+		}
+	}
+	body:not(.js) header {
+		position: relative;
+		flex-wrap: wrap;
+		height: auto;
+		padding-block: 12px;
+	}
+	body:not(.js) .primary-nav {
+		order: 3;
+		width: 100%;
+	}
+	main {
+		padding-block: var(--bar) 60px;
+	}
+	body:not(.js) main {
+		padding-top: 0;
+	}
+	article,
+	#project-api,
+	#project-adb {
+		padding: 24px 6vw;
 		min-height: auto;
-		scroll-margin-top: 0;
+		display: block;
 	}
 	article > div {
 		width: min(100%, 650px);
 		margin: auto;
 	}
+	article + article,
+	#work,
+	#experience,
+	#contact {
+		border-top: 1px solid var(--line);
+	}
 	article h1 {
-		font-size: clamp(45px, 9vw, 67px);
+		font-size: clamp(43px, 10.6vw, 67px);
 	}
-	article h2 {
-		font-size: clamp(32px, 10.6vw, 40px);
+	article h2,
+	.project h2 {
+		font-size: clamp(30px, 9vw, 40px);
 	}
-	article p {
-		margin: 15px 0;
-		font-size: 18px;
+	article p,
+	article .exp {
+		font-size: 17px;
+		margin: 12px 0;
+		line-height: 1.43;
+	}
+	article .exp {
+		font-size: 16px;
+		padding-left: 13px;
+	}
+	article .over {
+		font-size: 16px;
+		margin-bottom: 10px;
 	}
 	.links {
-		margin-top: 19px;
+		margin-top: 16px;
+		gap: 6px 16px;
+	}
+	.links a {
+		font-size: 15px;
+	}
+	.links .pill {
+		padding: 10px 16px;
 	}
 	.js .slot {
-		height: min(88vw, 440px);
-		width: 100%;
-		margin: 36px 0 0;
+		height: min(58vw, 360px);
+		margin: 14px auto 0;
+		position: relative;
 	}
-	#contact {
-		min-height: 100svh;
-		display: flex;
+	.js :is(#top, #android-app) .slot {
+		height: min(75vw, 360px);
+	}
+	.js #backend .slot {
+		height: min(47vw, 300px);
+	}
+	details li {
+		margin-block: 5px;
+		line-height: 1.4;
+	}
+	.js #experience .slot {
+		height: min(65vw, 340px);
 	}
 	footer {
-		height: 56px;
+		height: 52px;
 	}
 	footer .steps,
 	.track {
 		display: none;
 	}
-	#art {
-		z-index: 1;
+	.js #art {
+		display: none;
 	}
-	.tools {
-		gap: 9px;
+	.slot .stage {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 1120px;
+		height: 660px;
+		line-height: normal;
+		font-family: "Segoe UI", Arial, sans-serif;
+		pointer-events: none;
 	}
-	.project h2 {
-		font-size: 36px;
+	.slot {
+		overflow: clip;
+		overflow-clip-margin: 16px;
 	}
 }
 @media (min-width: 981px) and (max-width: 1150px) {
@@ -1080,45 +1245,29 @@ form label {
 		color: black !important;
 	}
 }
-@media (max-width: 500px) {
+
+@media (max-width: 370px) {
 	header {
-		height: 130px;
-	}
-	nav {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 0;
-	}
-	nav a {
-		min-height: 34px;
-		justify-content: center;
-	}
-	article {
-		padding-top: 146px;
+		gap: 4px;
 	}
 	.tools {
-		gap: 7px;
+		gap: 2px;
 	}
 	.brand {
-		font-size: 20px;
+		font-size: 19px;
 	}
-}
-@media (max-width: 980px) {
-	#contact {
-		padding-bottom: 90px;
+	.links {
+		column-gap: 12px;
 	}
-}
-@media (max-height: 520px) {
-	header,
-	footer {
-		position: relative;
+	.links a {
+		font-size: 14px;
 	}
 }
 body:not(.js) .tools,
 body:not(.js) footer {
 	display: none;
 }
-#display div[hidden] {
+:is(#display, .device-display) div[hidden] {
 	display: none;
 }
 
@@ -1194,7 +1343,7 @@ body:not(.js) footer {
 @media (max-width: 980px) {
 	#contact {
 		grid-template-columns: 1fr;
-		gap: 36px;
+		gap: 22px;
 		padding-inline: 6vw;
 	}
 	#contact .sheet {
@@ -1324,31 +1473,30 @@ select {
 	color: var(--accent);
 	transform: translateY(-16px) rotate(12deg);
 }
+
 @media (max-width: 980px) {
 	html {
-		scroll-padding-top: 100px;
+		scroll-padding-block: var(--bar) 52px;
 	}
 	article,
 	#work {
-		scroll-margin-top: -100px;
-	}
-}
-@media (max-width: 500px) {
-	html {
-		scroll-padding-top: 130px;
-	}
-	article,
-	#work {
-		scroll-margin-top: -130px;
+		scroll-margin-top: 0;
 	}
 }
 @media (max-height: 520px) {
+	header,
+	footer {
+		position: relative;
+	}
 	html {
 		scroll-padding: 0;
 	}
 	article,
 	#work {
-		scroll-margin-top: 0;
+		scroll-margin: 0;
+	}
+	main {
+		padding-block: 0;
 	}
 }
 @media (forced-colors: active) {
