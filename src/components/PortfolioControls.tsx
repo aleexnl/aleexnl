@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { mountStory } from "./story";
 
 function usePreference(key: string, query: string, className: string) {
@@ -60,27 +60,30 @@ export function Controls({
 	);
 	return (
 		<div className="tools">
-			<select
-				aria-label={language}
-				value={locale}
-				onChange={(event) => {
-					const code = event.target.value;
-					const hash =
-						document.querySelector<HTMLAnchorElement>(".steps .active")?.hash ??
-						location.hash;
-					location.assign(`/${code}${hash}`);
-				}}
-			>
-				<option value="es" lang="es">
-					ES
-				</option>
-				<option value="ca" lang="ca">
-					CA
-				</option>
-				<option value="en" lang="en">
-					EN
-				</option>
-			</select>
+			<label className="language">
+				<span>{language}</span>
+				<select
+					aria-label={language}
+					value={locale}
+					onChange={(event) => {
+						const code = event.target.value;
+						const hash =
+							document.querySelector<HTMLAnchorElement>(".steps .active")
+								?.hash ?? location.hash;
+						location.assign(`/${code}${hash}`);
+					}}
+				>
+					<option value="es" lang="es">
+						ES
+					</option>
+					<option value="ca" lang="ca">
+						CA
+					</option>
+					<option value="en" lang="en">
+						EN
+					</option>
+				</select>
+			</label>
 			<button
 				type="button"
 				className="icon"
@@ -89,7 +92,8 @@ export function Controls({
 				aria-pressed={still}
 				onClick={toggleStill}
 			>
-				{still ? "▶" : "Ⅱ"}
+				<span className="setting">{motion}</span>
+				<span className="glyph">{still ? "▶" : "Ⅱ"}</span>
 			</button>
 			<button
 				type="button"
@@ -99,7 +103,8 @@ export function Controls({
 				aria-pressed={dark}
 				onClick={toggleDark}
 			>
-				{dark ? "☀" : "☾"}
+				<span className="setting">{theme}</span>
+				<span className="glyph">{dark ? "☀" : "☾"}</span>
 			</button>
 		</div>
 	);
@@ -190,5 +195,88 @@ export function ContactForm({
 			</button>
 			<small>{note}</small>
 		</form>
+	);
+}
+
+export function Menu({
+	children,
+	preferences,
+	label,
+	menu,
+	close,
+}: {
+	children: ReactNode;
+	preferences: ReactNode;
+	label: string;
+	menu: string;
+	close: string;
+}) {
+	const [open, setOpen] = useState(false);
+	const toggle = useRef<HTMLButtonElement>(null);
+	const links = useRef<HTMLDivElement>(null);
+	useEffect(() => {
+		if (!open) return;
+		links.current?.querySelector("a")?.focus({ preventScroll: true });
+		const dismiss = (e: Event) => {
+			if (
+				e.target instanceof Node &&
+				!toggle.current?.contains(e.target) &&
+				!links.current?.contains(e.target)
+			)
+				setOpen(false);
+		};
+		const handleEscape = (e: KeyboardEvent) => {
+			if (e.key === "Escape") {
+				setOpen(false);
+				toggle.current?.focus();
+			}
+		};
+		const desktop = matchMedia("(min-width:981px)");
+		const reset = () => setOpen(false);
+		desktop.addEventListener("change", reset);
+		const nav = links.current?.querySelector("nav");
+		nav?.addEventListener("click", reset);
+		document.addEventListener("keydown", handleEscape);
+		document.addEventListener("focusin", dismiss);
+		document.addEventListener("pointerdown", dismiss);
+		return () => {
+			nav?.removeEventListener("click", reset);
+			desktop.removeEventListener("change", reset);
+			document.removeEventListener("keydown", handleEscape);
+			document.removeEventListener("focusin", dismiss);
+			document.removeEventListener("pointerdown", dismiss);
+		};
+	}, [open]);
+	return (
+		<>
+			<button
+				className="menu-toggle"
+				type="button"
+				ref={toggle}
+				aria-label={open ? close : menu}
+				aria-expanded={open}
+				aria-controls="primary-navigation"
+				onClick={() => setOpen(!open)}
+			>
+				<svg
+					aria-hidden="true"
+					width="22"
+					height="22"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					strokeWidth="2"
+					strokeLinecap="round"
+				>
+					<path d={open ? "M5 5L19 19M5 19L19 5" : "M3 8h18M3 16h18"} />
+				</svg>
+			</button>
+			<div id="primary-navigation" ref={links}>
+				<nav className="primary-nav" aria-label={label}>
+					{children}
+				</nav>
+				{preferences}
+			</div>
+		</>
 	);
 }
