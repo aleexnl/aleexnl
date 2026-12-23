@@ -24,13 +24,82 @@ a {
 	background: none;
 	padding: 0;
 }
+button,
+a,
+summary,
+select {
+	touch-action: manipulation;
+}
+select,
+.icon {
+	background: var(--bg);
+	color: var(--ink);
+	box-shadow: var(--shadow);
+	border: none;
+	min-width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	font-size: 20px;
+	cursor: pointer;
+}
+.icon[aria-pressed="true"] {
+	box-shadow: var(--in);
+	color: var(--accent);
+}
+select {
+	font-size: 14px;
+	border-radius: 23px;
+	padding: 0 8px;
+}
+input,
+textarea {
+	width: 100%;
+	font:
+		400 16px "Segoe UI",
+		sans-serif;
+	padding: 14px 18px;
+	display: block;
+	border: 0;
+	border-radius: 15px;
+	background: var(--bg);
+	box-shadow: var(--in);
+	color: inherit;
+	margin-top: 8px;
+}
+textarea {
+	height: clamp(80px, 14vh, 165px);
+	resize: vertical;
+}
+form textarea {
+	height: 108px;
+}
+nav a {
+	font-size: 15px;
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+}
+form a {
+	color: var(--accent);
+}
+summary {
+	cursor: pointer;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.45;
+}
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 4px;
+}
 button:hover,
 a:hover {
 	color: #087b84;
-}
-button:focus-visible,
-a:focus-visible {
-	outline: 3px solid teal;
 }
 header,
 footer {
@@ -58,6 +127,21 @@ nav {
 	background: var(--bg);
 	box-shadow: var(--shadow);
 	border-radius: 18px;
+}
+.pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	padding: 13px 22px;
+	border-radius: 36px;
+	font-weight: 600;
+	font-size: 15px;
+	min-height: 45px;
+}
+form .pill {
+	margin: 6px 0 15px;
+	width: 100%;
 }
 .pill:hover,
 button:active {
@@ -89,6 +173,21 @@ footer {
 	border-radius: 50%;
 	box-shadow: var(--in);
 }
+article > div {
+	width: min(43vw, 595px);
+}
+.keyboard {
+	height: 184px;
+
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.keyboard > div {
+	flex: 1;
+	display: flex;
+	gap: 7px;
+}
 .track div {
 	height: 100%;
 	background: var(--grad);
@@ -107,6 +206,10 @@ h2,
 p,
 h3 {
 	margin: 0;
+}
+h2,
+.lost b {
+	font-weight: 700;
 }
 h1,
 h2,
@@ -192,6 +295,16 @@ p {
 		var(--shadow);
 	padding: 6px;
 }
+.brand i {
+	font-style: normal;
+}
+.lost b {
+	background: var(--bg);
+	padding: 10px 24px;
+	border-radius: 20px;
+	box-shadow: var(--shadow);
+	transform: rotate(-9deg);
+}
 .ring b {
 	border-radius: 50%;
 	background: var(--bg);
@@ -199,6 +312,16 @@ p {
 	display: grid;
 	place-items: center;
 	font-size: 19px;
+}
+form small {
+	display: block;
+	color: var(--muted);
+}
+summary small {
+	font-weight: 400;
+	color: var(--muted);
+	display: block;
+	padding-left: 21px;
 }
 .reading small,
 .row small {
@@ -259,13 +382,6 @@ p {
 	font-weight: 600;
 	transform: translateZ(56px);
 }
-:is(#chip, .device-chip) i {
-	background: var(--grad);
-	padding: 4px 9px;
-	border-radius: 10px;
-	font-style: normal;
-	font-size: 20px;
-}
 .rack {
 	width: 250px;
 	position: absolute;
@@ -309,6 +425,26 @@ p {
 		0 0 10px #4bd7cb,
 		0 0 0 3px #c2cbd8;
 }
+.keyboard i {
+	background: #e8ebf1;
+	border-radius: 6px;
+	box-shadow:
+		inset 1px 2px 2px #fff,
+		0 3px 4px #93a0b6;
+}
+.wire i {
+	display: block;
+	position: absolute;
+	top: -5px;
+	width: 25px;
+	height: 25px;
+	border-radius: 50%;
+	background: var(--grad);
+	box-shadow:
+		0 0 0 6px #fff9,
+		0 0 25px #45c6c8;
+	transform: translateX(-50%);
+}
 .unit i + i {
 	background: #a2aec3;
 	box-shadow: none;
@@ -334,19 +470,6 @@ p {
 	height: 15px;
 	box-shadow: var(--in);
 	border-radius: 8px;
-}
-.wire i {
-	display: block;
-	position: absolute;
-	top: -5px;
-	width: 25px;
-	height: 25px;
-	border-radius: 50%;
-	background: var(--grad);
-	box-shadow:
-		0 0 0 6px #fff9,
-		0 0 25px #45c6c8;
-	transform: translateX(-50%);
 }
 :is(#pc, .device-pc) {
 	width: 800px;
@@ -404,6 +527,35 @@ p {
 	align-items: center;
 	justify-content: center;
 	flex-direction: column;
+}
+article p {
+	margin: 22px 0;
+	max-width: 48ch;
+	font-size: clamp(18px, 1.47vw, 24px);
+	line-height: 1.5;
+	color: var(--muted);
+	text-wrap: pretty;
+}
+form p {
+	margin: 10px 0 22px;
+	font-size: 16px;
+}
+details p,
+details li {
+	font-size: 16px;
+	margin: 9px 0;
+	line-height: 1.5;
+	color: var(--muted);
+}
+.over {
+	font-weight: 600;
+	color: var(--accent);
+	font-size: 1.1rem;
+	letter-spacing: -0.02em;
+	margin: 0 0 16px;
+}
+.recovery-page p {
+	color: var(--muted);
 }
 .panel p {
 	font-size: 24px;
@@ -489,29 +641,6 @@ p {
 form h2 {
 	font-size: clamp(38px, 7vh, 65px);
 }
-input,
-textarea {
-	width: 100%;
-	font:
-		400 16px "Segoe UI",
-		sans-serif;
-	padding: 14px 18px;
-	display: block;
-	border: 0;
-	border-radius: 15px;
-	background: var(--bg);
-	box-shadow: var(--in);
-	color: inherit;
-	margin-top: 8px;
-}
-textarea {
-	height: clamp(80px, 14vh, 165px);
-	resize: vertical;
-}
-form .pill {
-	margin: 6px 0 15px;
-	width: 100%;
-}
 form .social {
 	display: flex;
 	justify-content: center;
@@ -523,26 +652,6 @@ form .social {
 header,
 footer {
 	z-index: 10;
-}
-:is(#bits, .device-bits) .unit i {
-	flex-shrink: 0;
-}
-:is(#bits, .device-bits) .unit {
-	box-shadow:
-		inset 2px 3px 3px white,
-		0 6px 1px #b4bdce,
-		7px 15px 20px #97a4b9;
-}
-:is(#lid, .device-lid) .face:before {
-	content: "";
-	position: absolute;
-	inset: 16px;
-	border-radius: 13px;
-	background: var(--bg);
-	box-shadow: var(--in);
-}
-:is(#lid, .device-lid) .face {
-	overflow: hidden;
 }
 :is(#call, .device-call) {
 	position: absolute;
@@ -595,20 +704,6 @@ html {
 html.still {
 	scroll-behavior: auto;
 }
-body a:hover,
-body button:hover,
-body nav a[aria-current] {
-	color: var(--accent);
-}
-a:focus-visible,
-button:focus-visible,
-select:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-summary:focus-visible {
-	outline: 3px solid var(--accent);
-	outline-offset: 4px;
-}
 header,
 footer {
 	left: 0;
@@ -631,9 +726,6 @@ footer {
 	font-size: 23px;
 	letter-spacing: -1.3px;
 }
-.brand i {
-	font-style: normal;
-}
 .tools,
 nav,
 .links {
@@ -641,35 +733,21 @@ nav,
 	gap: clamp(10px, 1.7vw, 32px);
 	align-items: center;
 }
-nav a {
-	font-size: 15px;
-	display: flex;
-	align-items: center;
-	min-height: 44px;
-}
 .tools {
 	gap: 12px;
 }
-select,
-.icon {
-	background: var(--bg);
-	color: var(--ink);
-	box-shadow: var(--shadow);
-	border: none;
-	min-width: 42px;
-	height: 42px;
+.arrows a {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
 	border-radius: 50%;
-	font-size: 20px;
-	cursor: pointer;
+	font-size: 22px;
 }
-.icon[aria-pressed="true"] {
-	box-shadow: var(--in);
+.introContact a {
 	color: var(--accent);
-}
-select {
-	font-size: 14px;
-	border-radius: 23px;
-	padding: 0 8px;
+	font-weight: 600;
+	overflow-wrap: anywhere;
 }
 footer .steps a {
 	width: 30px;
@@ -687,14 +765,6 @@ footer .steps a {
 	overflow: hidden;
 	width: 23vw;
 }
-.arrows a {
-	display: grid;
-	place-items: center;
-	width: 40px;
-	height: 40px;
-	border-radius: 50%;
-	font-size: 22px;
-}
 main {
 	position: relative;
 	inset: auto;
@@ -708,27 +778,9 @@ article {
 	padding: 100px 5vw 85px;
 	position: relative;
 }
-article > div {
-	width: min(43vw, 595px);
-}
 article h2,
 form h2 {
 	font-size: clamp(40px, 4.4vw, 70px);
-}
-.over {
-	font-weight: 600;
-	color: var(--accent);
-	font-size: 1.1rem;
-	letter-spacing: -0.02em;
-	margin: 0 0 16px;
-}
-article p {
-	margin: 22px 0;
-	max-width: 48ch;
-	font-size: clamp(18px, 1.47vw, 24px);
-	line-height: 1.5;
-	color: var(--muted);
-	text-wrap: pretty;
 }
 article .exp {
 	border-left: 3px solid var(--a);
@@ -755,16 +807,10 @@ article .exp {
 .mint:hover {
 	color: #092e3f;
 }
-.pill {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 12px;
-	padding: 13px 22px;
-	border-radius: 36px;
-	font-weight: 600;
-	font-size: 15px;
-	min-height: 45px;
+body a:hover,
+body button:hover,
+body nav a[aria-current] {
+	color: var(--accent);
 }
 article a:active,
 .tools button:active {
@@ -776,6 +822,12 @@ article a:active,
 	color: var(--accent);
 	font-weight: 600;
 }
+article h2 {
+	overflow-wrap: anywhere;
+}
+.recovery-page h2 {
+	font-size: clamp(32px, 5vw, 58px);
+}
 .project h2 {
 	font-size: clamp(34px, 4vw, 62px);
 }
@@ -783,27 +835,17 @@ details {
 	border-bottom: 1px solid var(--line);
 	padding: 14px 0;
 }
-summary {
-	cursor: pointer;
-	font-size: 17px;
-	font-weight: 600;
-	line-height: 1.45;
-}
-summary small {
-	font-weight: 400;
-	color: var(--muted);
-	display: block;
-	padding-left: 21px;
-}
-details p,
-details li {
-	font-size: 16px;
-	margin: 9px 0;
-	line-height: 1.5;
-	color: var(--muted);
-}
 details ul {
 	padding-left: 22px;
+}
+#art {
+	display: none;
+	pointer-events: none;
+	position: fixed;
+	inset: 0;
+	overflow: hidden;
+	line-height: normal;
+	font-family: "Segoe UI", Arial, sans-serif;
 }
 .js #art {
 	display: block;
@@ -827,6 +869,9 @@ details ul {
 	font-size: 70px;
 	font-weight: 700;
 	letter-spacing: -3px;
+}
+.introContact p:nth-of-type(2) {
+	margin: 32px 0 16px;
 }
 :is(#display, .device-display) p {
 	color: var(--muted);
@@ -900,8 +945,15 @@ details ul {
 .dark .lens {
 	background: #090f16;
 }
-.dark :is(#chip, .device-chip) i {
-	color: #123;
+.setting,
+.language span,
+.menu-toggle {
+	display: none;
+}
+.dark .keyboard i {
+	box-shadow:
+		inset 0 2px 2px #536173,
+		0 3px 4px #101620;
 }
 :is(#careerArt, .device-careerArt) {
 	position: absolute;
@@ -934,6 +986,36 @@ details ul {
 	background: var(--grad);
 	box-shadow: var(--in);
 }
+:is(#chip, .device-chip) i {
+	background: var(--grad);
+	padding: 4px 9px;
+	border-radius: 10px;
+	font-style: normal;
+	font-size: 20px;
+}
+:is(#bits, .device-bits) .unit i {
+	flex-shrink: 0;
+}
+:is(#bits, .device-bits) .unit {
+	box-shadow:
+		inset 2px 3px 3px white,
+		0 6px 1px #b4bdce,
+		7px 15px 20px #97a4b9;
+}
+:is(#lid, .device-lid) .face:before {
+	content: "";
+	position: absolute;
+	inset: 16px;
+	border-radius: 13px;
+	background: var(--bg);
+	box-shadow: var(--in);
+}
+:is(#lid, .device-lid) .face {
+	overflow: hidden;
+}
+.dark :is(#chip, .device-chip) i {
+	color: #123;
+}
 #contact {
 	justify-content: center;
 }
@@ -944,20 +1026,6 @@ form {
 	pointer-events: auto;
 	text-align: center;
 	scrollbar-width: thin;
-}
-form p {
-	margin: 10px 0 22px;
-	font-size: 16px;
-}
-form a {
-	color: var(--accent);
-}
-form small {
-	display: block;
-	color: var(--muted);
-}
-form textarea {
-	height: 108px;
 }
 form label {
 	display: block;
@@ -971,6 +1039,10 @@ form label {
 	padding-top: 120px;
 	padding-bottom: 100px;
 }
+article,
+#work {
+	scroll-margin-top: -78px;
+}
 .js article:focus {
 	outline: none;
 }
@@ -978,11 +1050,6 @@ form label {
 #primary-navigation,
 .language {
 	display: contents;
-}
-.setting,
-.language span,
-.menu-toggle {
-	display: none;
 }
 @media (max-width: 980px) {
 	html {
@@ -1163,6 +1230,10 @@ form label {
 	.links .pill {
 		padding: 10px 16px;
 	}
+	.slot {
+		overflow: clip;
+		overflow-clip-margin: 16px;
+	}
 	.js .slot {
 		height: min(58vw, 360px);
 		margin: 14px auto 0;
@@ -1201,10 +1272,6 @@ form label {
 		font-family: "Segoe UI", Arial, sans-serif;
 		pointer-events: none;
 	}
-	.slot {
-		overflow: clip;
-		overflow-clip-margin: 16px;
-	}
 }
 @media (min-width: 981px) and (max-width: 1150px) {
 	header {
@@ -1241,8 +1308,8 @@ form label {
 		width: 100%;
 	}
 	body {
-		background: white !important;
-		color: black !important;
+		background: white;
+		color: black;
 	}
 }
 
@@ -1271,30 +1338,6 @@ body:not(.js) footer {
 	display: none;
 }
 
-.keyboard {
-	height: 184px;
-
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
-}
-.keyboard > div {
-	flex: 1;
-	display: flex;
-	gap: 7px;
-}
-.keyboard i {
-	background: #e8ebf1;
-	border-radius: 6px;
-	box-shadow:
-		inset 1px 2px 2px #fff,
-		0 3px 4px #93a0b6;
-}
-.dark .keyboard i {
-	box-shadow:
-		inset 0 2px 2px #536173,
-		0 3px 4px #101620;
-}
 #contact {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
@@ -1313,6 +1356,11 @@ body:not(.js) footer {
 	box-shadow: var(--shadow);
 	justify-self: end;
 }
+#contact form label {
+	display: block;
+	font-weight: 600;
+	margin: 16px 0;
+}
 #contact form label:first-child {
 	margin-top: 0;
 }
@@ -1322,20 +1370,12 @@ body:not(.js) footer {
 #contact .introContact h2 {
 	font-size: clamp(3rem, 6.1vw, 6.2rem);
 }
-.introContact a {
-	color: var(--accent);
-	font-weight: 600;
-	overflow-wrap: anywhere;
-}
 .introContact a:hover {
 	text-decoration: underline;
 }
 .introContact .social {
 	display: flex;
 	gap: 28px;
-}
-.introContact p:nth-of-type(2) {
-	margin: 32px 0 16px;
 }
 .sheet small {
 	line-height: 1.55;
@@ -1365,30 +1405,13 @@ body:not(.js) footer {
 	}
 }
 h1,
-h2,
-.lost b {
-	font-weight: 700;
-}
 h1 {
 	font-size: clamp(55px, 6.45vw, 102px);
 	white-space: pre-line;
 	overflow-wrap: anywhere;
 }
-#art {
-	display: none;
-	pointer-events: none;
-	position: fixed;
-	inset: 0;
-	overflow: hidden;
-	line-height: normal;
-	font-family: "Segoe UI", Arial, sans-serif;
-}
 html {
 	scroll-padding-block: 78px 65px;
-}
-article,
-#work {
-	scroll-margin-top: -78px;
 }
 .skip-link {
 	position: fixed;
@@ -1408,11 +1431,6 @@ article,
 #contact {
 	background: var(--bg);
 }
-#contact form label {
-	display: block;
-	font-weight: 600;
-	margin: 16px 0;
-}
 #contact form p {
 	font-size: 16px;
 }
@@ -1426,12 +1444,6 @@ article,
 #contact form small {
 	display: block;
 	text-align: center;
-}
-button,
-a,
-summary,
-select {
-	touch-action: manipulation;
 }
 .locale-nav ul {
 	display: flex;
@@ -1449,25 +1461,12 @@ select {
 	text-align: center;
 	padding: 24px;
 }
-.recovery-page h2 {
-	font-size: clamp(32px, 5vw, 58px);
-}
-.recovery-page p {
-	color: var(--muted);
-}
 .lost {
 	justify-content: center;
 	display: flex;
 	gap: 12px;
 	font-size: clamp(44px, 10vw, 112px);
 	margin-bottom: 20px;
-}
-.lost b {
-	background: var(--bg);
-	padding: 10px 24px;
-	border-radius: 20px;
-	box-shadow: var(--shadow);
-	transform: rotate(-9deg);
 }
 .lost b:nth-child(2) {
 	color: var(--accent);
@@ -1509,9 +1508,6 @@ select {
 	}
 }
 
-article h2 {
-	overflow-wrap: anywhere;
-}
 body:not(.js) #contact .sheet {
 	display: none;
 }
