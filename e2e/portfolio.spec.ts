@@ -89,10 +89,13 @@ test("language selector changes the route and document language", async ({
 }) => {
 	await page.goto("/");
 	for (const { code, messages } of [locales[1], locales[2], locales[0]]) {
+		await page.waitForSelector("body.js");
+		if (await page.locator(".menu-toggle").isVisible())
+			await page.locator(".menu-toggle").click();
 		await page.getByRole("combobox").selectOption(code);
 		await expect(page.locator("html")).toHaveAttribute("lang", code);
 		await expect(page).toHaveTitle(messages.meta.title);
-		await expect(page.getByRole("combobox")).toHaveValue(code);
+		await expect(page.locator("select")).toHaveValue(code);
 	}
 });
 
@@ -113,15 +116,27 @@ test("mobile navigation exposes all destinations and supports keyboard navigatio
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto("/");
 	const nav = page.locator(".primary-nav");
+
+	const toggle = page.locator(".menu-toggle");
+	await expect(nav).toBeHidden();
+	await expect(page.locator("#android-app h2")).toBeInViewport();
+	await expect(page.locator(".slot .stage")).toHaveCount(8);
+	await expect(page.locator("#project-adb .slot img")).toHaveCount(1);
+	await expect(page.locator("header")).toHaveCSS("height", "64px");
+	await expect(page.locator(".tools")).toBeHidden();
+	await toggle.click();
+	await expect(page.getByRole("combobox")).toBeVisible();
 	await expect(nav.getByRole("link")).toHaveCount(6);
 	for (const link of await nav.getByRole("link").all())
 		await expect(link).toBeInViewport({ ratio: 1 });
-	await page.keyboard.press("Tab");
-	await page.keyboard.press("Tab");
-	await page.keyboard.press("Tab");
+	await page.keyboard.press("Escape");
+	await expect(toggle).toBeFocused();
+	await page.keyboard.press("Enter");
 	await expect(nav.getByRole("link").first()).toBeFocused();
 	await page.keyboard.press("Enter");
 	await expect(page.locator("#android-app")).toBeFocused();
+	await expect(nav).toBeHidden();
+	await toggle.click();
 	await nav.locator('a[href="#experience"]').click();
 	await expect(page).toHaveURL(/#experience$/);
 	const top = await page
@@ -141,11 +156,16 @@ test("theme and motion settings persist and contact replaces the device", async 
 		reducedMotion: "no-preference",
 	});
 	await page.goto("/es");
+	await page.waitForSelector("body.js");
+	if (await page.locator(".menu-toggle").isVisible())
+		await page.locator(".menu-toggle").click();
 	await page.getByRole("button", { name: es.portfolio.story.theme }).click();
 	await page.getByRole("button", { name: es.portfolio.story.motion }).click();
 	await page.reload();
 	await expect(page.locator("html")).toHaveClass(/dark/);
 	await expect(page.locator("html")).toHaveClass(/still/);
+	if (await page.locator(".menu-toggle").isVisible())
+		await page.locator(".menu-toggle").click();
 	await page.locator('nav a[href="#contact"]').click();
 	await expect(page.locator("#web")).toBeHidden();
 	await expect(

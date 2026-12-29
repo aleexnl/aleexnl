@@ -97,20 +97,22 @@ export function mountStory(onSection: (index: number) => void) {
 			}
 		}
 		get("#progress").style.width = `${raw * 12.5}%`;
-		// On small screens the illustration follows the dedicated space below the text.
-		let active = n;
-		if (
-			short &&
-			n > 0 &&
-			(articles[n - 1].querySelector(".slot")?.getBoundingClientRect().bottom ??
-				0) > 130
-		)
-			active--;
-		const box = articles[active]
-			.querySelector(".slot")
-			?.getBoundingClientRect();
-		const p = still || short ? active : raw,
-			base = Math.floor(p);
+
+		if (short) return;
+		const scale =
+			Math.min(
+				(innerWidth * 0.47) / 950,
+				Math.max(160, innerHeight - 158) / 680,
+			) * (n <= 1 ? 1 + 0.15 * (1 - ease((still ? n : raw) - 1)) : 1);
+		tr(
+			"#stage",
+			`translate(-50%,-50%) translateX(${innerWidth * 0.235}px) scale(${scale})`,
+		);
+		renderStage(still ? n : raw);
+	}
+	function renderStage(p: number) {
+		const base = Math.floor(p);
+
 		let t =
 			frames[base] +
 			((frames[base + 1] ?? frames[base]) - frames[base]) * (p - base);
@@ -118,36 +120,7 @@ export function mountStory(onSection: (index: number) => void) {
 		if (p > 2 && p < 3) t = 0.487 + 0.353 * ease((p - 2.02) / 0.92);
 		const f = (a: number, b: number) => clamp((t - a) / (b - a)),
 			s = (a: number, b: number) => ease(f(a, b));
-		const left = short ? innerWidth * 0.5 : innerWidth * 0.735,
-			top = short && box ? box.top + box.height / 2 : innerHeight * 0.5;
-		let stageScale = short
-			? Math.min((innerWidth * 0.88) / 955, 440 / 720)
-			: Math.min(
-					(innerWidth * 0.47) / 950,
-					Math.max(160, innerHeight - 158) / 680,
-				);
-		if (active <= 1) stageScale *= 1 + 0.15 * (1 - ease(p - 1));
-		if (short && box && active < 2)
-			stageScale = Math.min(box.height / 705, innerWidth / 620);
-		tr(
-			"#stage",
-			"translate(-50%,-50%) translate(" +
-				(left - innerWidth / 2) +
-				"px," +
-				(top - innerHeight / 2) +
-				"px) scale(" +
-				stageScale +
-				")",
-		);
-		show("#art", active === 8 && short ? 0 : 1);
-		get("#art").style.clipPath =
-			short && box
-				? "inset(" +
-					Math.max(0, box.top - 18) +
-					"px 0 " +
-					Math.max(0, innerHeight - box.bottom - 18) +
-					"px 0)"
-				: "";
+
 		// Keep the hinge and the six moving pieces in the same perspective.
 		const a = s(0.02, 0.17),
 			center = s(0.18, 0.25),
@@ -292,7 +265,67 @@ export function mountStory(onSection: (index: number) => void) {
 	function schedule() {
 		if (!frame) frame = requestAnimationFrame(draw);
 	}
+
+	// Two adjacent illustrations can be visible on a short page. Capture each
+	// device at its section keyframe once instead of moving a single overlay.
+	const slots = articles.flatMap((article) =>
+		Array.from(article.querySelectorAll<HTMLElement>(".slot")),
+	);
+	function layoutIllustrations() {
+		const mobile = innerWidth <= 980;
+		for (const [index, slot] of slots.entries()) {
+			if (!mobile) {
+				if (slot.firstChild) slot.replaceChildren();
+				continue;
+			}
+			let stage = slot.firstElementChild as HTMLElement | null;
+			if (!stage) {
+				renderStage(index);
+				stage = document.createElement("div");
+				stage.className = "stage";
+				stage.setAttribute("aria-hidden", "true");
+				stage.inert = true;
+				const selectors =
+					index < 2
+						? ["#android"]
+						: index === 2
+							? ["#servers", "#bits"]
+							: index === 7
+								? ["#careerArt"]
+								: ["#web"];
+				for (const selector of selectors) {
+					const copy = get(selector).cloneNode(true) as HTMLElement;
+					for (const node of [
+						copy,
+						...copy.querySelectorAll<HTMLElement>("[id]"),
+					]) {
+						node.classList.add(`device-${node.id}`);
+						node.removeAttribute("id");
+					}
+					for (const hidden of copy.querySelectorAll("[hidden],.slice,.plate"))
+						hidden.remove();
+					stage.append(copy);
+				}
+				slot.append(stage);
+			}
+			const [width, height] =
+				index < 2
+					? [520, 690]
+					: index === 2
+						? [870, 430]
+						: index === 7
+							? [520, 440]
+							: [820, 530];
+			const scale = Math.min(
+				slot.clientWidth / width,
+				slot.clientHeight / height,
+			);
+			stage.style.transform = `translate(-50%,-50%) scale(${scale})`;
+		}
+	}
 	function measureSections() {
+		layoutIllustrations();
+
 		positions = articles.map((el) => el.offsetTop + el.offsetHeight / 2);
 		schedule();
 	}
@@ -312,5 +345,6 @@ export function mountStory(onSection: (index: number) => void) {
 		cancelAnimationFrame(frame);
 		document.body.classList.remove("js");
 		for (const part of parts) part.remove();
+		for (const slot of slots) slot.replaceChildren();
 	};
 }

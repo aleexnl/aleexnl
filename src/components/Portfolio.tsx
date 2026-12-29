@@ -3,7 +3,7 @@ import { featuredProjects } from "../data/projects";
 import type { ExperienceItem } from "../schemas/locale";
 import { DeviceScene } from "./DeviceScene";
 import { LocaleSwitcher } from "./LocaleSwitcher";
-import { ContactForm, Controls, Progress } from "./PortfolioControls";
+import { ContactForm, Controls, Menu, Progress } from "./PortfolioControls";
 
 const services = [
 	["android-app", "Android", "Kotlin", "project-adb"],
@@ -60,7 +60,19 @@ export async function Portfolio({
 				>
 					aleexnl<i>.</i>
 				</a>
-				<nav className="primary-nav" aria-label={t("nav.primary")}>
+				<Menu
+					preferences={
+						<Controls
+							locale={locale}
+							language={nav("languageSwitcher")}
+							motion={s("motion")}
+							theme={s("theme")}
+						/>
+					}
+					label={t("nav.primary")}
+					menu={t("nav.menu")}
+					close={t("nav.close")}
+				>
 					{services.map(([id, label]) => (
 						<a href={`#${id}`} key={id}>
 							{label}
@@ -69,13 +81,8 @@ export async function Portfolio({
 					<a href="#work">{t("nav.work")}</a>
 					<a href="#experience">{career}</a>
 					<a href="#contact">{contact}</a>
-				</nav>
-				<Controls
-					locale={locale}
-					language={nav("languageSwitcher")}
-					motion={s("motion")}
-					theme={s("theme")}
-				/>
+				</Menu>
+
 				<noscript>
 					<LocaleSwitcher locale={locale} />
 				</noscript>
